@@ -1,0 +1,26 @@
+/* Design tokens. Colour palette from the brand brief; --pearl is a derived neutral used for the pearls feature. */
+:root {
+  --ivory: #faf9f4;
+  --cream: #f2f0e7;
+  --sage: #a8b99a;
+  --olive: #718568;
+  --forest: #344c38;
+  --earth: #9a8065;
+  --charcoal: #343a33;
+
+  /* Darker earth tone for small text so it clears WCAG AA on ivory/cream. */
+  --earth-text: #7a634b;
+  --pearl: #e4ddcc;
+
+  --font-display: 'Playfair Display', 'Playfair Fallback', Georgia, 'Times New Roman', serif;
+  --font-body: 'DM Sans', 'DM Sans Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --shadow-soft: 0 1px 2px rgb(52 58 51 / 6%), 0 12px 32px -12px rgb(52 58 51 / 18%);
+  --shadow-lift: 0 2px 4px rgb(52 58 51 / 6%), 0 28px 56px -20px rgb(52 58 51 / 30%);
+
+  --section-space: clamp(5rem, 9vw, 9rem);
+  --header-height: 4.75rem;
+}

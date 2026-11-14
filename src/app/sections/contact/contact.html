@@ -1,0 +1,65 @@
+<section id="contact" class="contact on-dark" aria-labelledby="contact-title">
+  <div class="container contact__inner">
+    <div class="row gy-5 gx-lg-5 align-items-center">
+      <div class="col-lg-5">
+        <app-section-heading
+          [eyebrow]="content.eyebrow"
+          [title]="content.title"
+          [text]="content.text"
+          headingId="contact-title"
+          [light]="true"
+        />
+        <a
+          class="btn-farm btn-farm--light contact__cta"
+          [href]="whatsapp"
+          target="_blank"
+          rel="noopener"
+          appReveal
+          [revealDelay]="240"
+        >
+          Chat on WhatsApp
+          <app-icon name="arrow-up-right" />
+        </a>
+        @if (!configured) {
+          <p class="contact__note" appReveal="fade">
+            Placeholder contact details are shown. Update them in
+            <code>src/app/config/site.config.ts</code> and set <code>contact.configured</code> to
+            <code>true</code>.
+          </p>
+        }
+      </div>
+
+      <div class="col-lg-6 offset-lg-1">
+        <ul class="channels">
+          @for (channel of channels; track channel.id; let i = $index) {
+            <li appReveal [revealDelay]="i * 90">
+              @if (channel.href) {
+                <a
+                  class="channel"
+                  [href]="channel.href"
+                  [attr.target]="channel.external ? '_blank' : null"
+                  [attr.rel]="channel.external ? 'noopener' : null"
+                >
+                  <span class="channel__icon"><app-icon [name]="channel.icon" /></span>
+                  <span class="channel__text">
+                    <span class="channel__label">{{ channel.label }}</span>
+                    <span class="channel__value">{{ channel.value }}</span>
+                  </span>
+                  <app-icon class="channel__arrow" name="arrow-right" />
+                </a>
+              } @else {
+                <div class="channel channel--static">
+                  <span class="channel__icon"><app-icon [name]="channel.icon" /></span>
+                  <span class="channel__text">
+                    <span class="channel__label">{{ channel.label }}</span>
+                    <span class="channel__value">{{ channel.value }}</span>
+                  </span>
+                </div>
+              }
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

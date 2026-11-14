@@ -1,0 +1,128 @@
+/* Scroll-reveal states. Elements are only hidden once JS has armed them (see RevealService),
+   so server-rendered content is always visible to crawlers and no-JS visitors. */
+.reveal {
+  --reveal-distance: 28px;
+}
+
+.reveal-armed {
+  transition:
+    opacity 0.9s var(--ease-out),
+    transform 0.9s var(--ease-out),
+    clip-path 1.2s var(--ease-out);
+
+  &:not(.is-revealed) {
+    opacity: 0;
+    transform: translate3d(0, var(--reveal-distance), 0);
+  }
+
+  &.is-revealed {
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  &.reveal--fade:not(.is-revealed) {
+    transform: none;
+  }
+
+  &.reveal--left:not(.is-revealed) {
+    transform: translate3d(calc(var(--reveal-distance) * -1.4), 0, 0);
+  }
+
+  &.reveal--right:not(.is-revealed) {
+    transform: translate3d(calc(var(--reveal-distance) * 1.4), 0, 0);
+  }
+
+  /* Image reveal: a curtain slides off the photograph. The image itself is never clipped, so
+     lazy-loading and IntersectionObserver keep working while it is "hidden". */
+  &.reveal--image {
+    position: relative;
+    overflow: hidden;
+
+    &:not(.is-revealed) {
+      opacity: 1;
+      transform: none;
+    }
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      background: var(--reveal-curtain, var(--cream));
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform 1.2s var(--ease-out);
+      transition-delay: var(--reveal-delay, 0ms);
+      pointer-events: none;
+    }
+
+    &:not(.is-revealed)::before {
+      transform: scaleY(1);
+      transition: none;
+    }
+
+    &.is-revealed::before {
+      transform-origin: bottom;
+    }
+
+    img {
+      transition: transform 1.6s var(--ease-out);
+    }
+
+    &:not(.is-revealed) img {
+      transform: scale(1.1);
+    }
+  }
+}
+
+.parallax-layer {
+  position: absolute;
+  top: -9%;
+  left: 0;
+  width: 100%;
+  height: 118% !important;
+  will-change: transform;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .reveal-armed:not(.is-revealed) {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+  }
+}

@@ -1,0 +1,66 @@
+<section id="about" class="section about" aria-labelledby="about-title">
+  <div class="container">
+    <div class="row align-items-center gy-5 gx-xl-5">
+      <div class="col-lg-6">
+        <div class="about__visual">
+          <div class="about__main" appReveal="image">
+            <app-picture
+              [appParallax]="0.05"
+              [image]="main"
+              sizes="(min-width: 992px) 46vw, 100vw"
+              position="30% center"
+            />
+          </div>
+          <div class="about__inset" appReveal="image" [revealDelay]="250">
+            <app-picture [image]="inset" sizes="(min-width: 992px) 24vw, 46vw" position="55% center" />
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-5 offset-lg-1">
+        <app-section-heading
+          [eyebrow]="content.eyebrow"
+          [title]="content.title"
+          headingId="about-title"
+        />
+
+        <div class="about__body">
+          @for (paragraph of content.paragraphs; track $index) {
+            <p appReveal [revealDelay]="120 + $index * 90">{{ paragraph }}</p>
+          }
+        </div>
+
+        <blockquote class="about__highlight" appReveal [revealDelay]="300">
+          {{ content.highlight }}
+        </blockquote>
+
+        @if (content.facts.length) {
+          <dl class="about__facts" appReveal>
+            @for (fact of content.facts; track fact.label) {
+              <div>
+                <dt>{{ fact.label }}</dt>
+                <dd>{{ fact.value }}</dd>
+              </div>
+            }
+          </dl>
+        }
+
+        <div class="about__range" appReveal [revealDelay]="380">
+          <p class="about__range-label">Our range</p>
+          <ul class="about__chips">
+            @for (product of products; track product.id) {
+              <li>
+                <a [href]="'#' + product.id">{{ product.name }}</a>
+              </li>
+            }
+          </ul>
+        </div>
+
+        <a class="link-arrow mt-4" href="#products" appReveal [revealDelay]="440">
+          See everything we grow
+          <app-icon name="arrow-right" />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

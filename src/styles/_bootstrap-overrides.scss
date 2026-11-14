@@ -1,0 +1,41 @@
+/* Bootstrap 5.3 variable overrides – applied before Bootstrap's own `!default` values. */
+$enable-dark-mode: false;
+$enable-shadows: false;
+$enable-gradients: false;
+$enable-negative-margins: false;
+$enable-smooth-scroll: false;
+
+$white: #fff;
+$primary: #344c38;
+$secondary: #718568;
+$light: #f2f0e7;
+$dark: #343a33;
+
+$body-bg: #faf9f4;
+$body-color: #343a33;
+$link-color: #344c38;
+$link-hover-color: #718568;
+$link-decoration: none;
+
+$font-family-sans-serif: 'DM Sans', 'DM Sans Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+$headings-font-family: 'Playfair Display', 'Playfair Fallback', Georgia, 'Times New Roman', serif;
+$headings-font-weight: 400;
+$headings-line-height: 1.12;
+$headings-color: #344c38;
+
+$border-radius: 0.25rem;
+$border-radius-sm: 0.2rem;
+$border-radius-lg: 0.3rem;
+
+$grid-gutter-width: 1.5rem;
+$container-padding-x: 1.25rem;
+$container-max-widths: (
+  sm: 540px,
+  md: 720px,
+  lg: 960px,
+  xl: 1180px,
+  xxl: 1340px,
+);
+
+$navbar-padding-y: 0;
+$navbar-padding-x: 0;

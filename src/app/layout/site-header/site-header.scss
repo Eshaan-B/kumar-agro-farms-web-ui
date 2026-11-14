@@ -1,0 +1,219 @@
+:host {
+  display: contents;
+}
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 1000;
+  color: var(--ivory);
+  transition: color 0.4s var(--ease-soft);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgb(250 249 244 / 92%);
+    box-shadow: 0 1px 0 rgb(52 58 51 / 8%), 0 10px 30px -18px rgb(52 58 51 / 28%);
+    backdrop-filter: blur(14px) saturate(1.2);
+    opacity: 0;
+    transition: opacity 0.4s var(--ease-soft);
+  }
+
+  &.is-scrolled,
+  &.is-open {
+    color: var(--forest);
+
+    &::before {
+      opacity: 1;
+    }
+  }
+}
+
+.navbar {
+  min-height: var(--header-height);
+  transition: min-height 0.4s var(--ease-out);
+}
+
+.is-scrolled .navbar {
+  min-height: 4rem;
+}
+
+.navbar-brand {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  border-radius: 2px;
+
+  &:hover,
+  &:focus-visible {
+    color: inherit;
+  }
+}
+
+.navbar-toggler {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  margin-right: -0.5rem;
+  padding: 0;
+  font-size: 1.9rem;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.nav-link {
+  position: relative;
+  padding: 0.5rem 0;
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: inherit;
+  transition: color 0.3s var(--ease-soft), opacity 0.3s;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0.15rem;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s var(--ease-out);
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: inherit;
+
+    &::after {
+      transform: scaleX(1);
+    }
+  }
+
+  &.active::after {
+    transform: scaleX(1);
+  }
+}
+
+.is-scrolled .nav-link:hover {
+  color: var(--olive);
+}
+
+.nav-cta {
+  min-height: 2.9rem;
+  padding: 0.65rem 1.4rem;
+  font-size: 0.88rem;
+}
+
+/* Over the hero (not scrolled) the CTA is ivory so it reads against the photograph. */
+.site-header:not(.is-scrolled):not(.is-open) .nav-cta {
+  color: var(--forest);
+  background: var(--ivory);
+}
+
+@media (min-width: 992px) {
+  .menu {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+  }
+
+  .navbar-nav {
+    gap: 2rem;
+  }
+
+  .navbar-toggler {
+    display: none;
+  }
+}
+
+/* Mobile: a full-screen sheet with staggered links. Hidden state uses visibility so it
+   leaves the tab order, and no filter/transform sits on any ancestor of the fixed panel. */
+@media (max-width: 991.98px) {
+  .menu {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 2rem;
+    padding: calc(var(--header-height) + 1rem) 1.75rem 3rem;
+    color: var(--forest);
+    background: var(--ivory);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-1rem);
+    transition:
+      opacity 0.45s var(--ease-out),
+      transform 0.55s var(--ease-out),
+      visibility 0s linear 0.55s;
+    overflow-y: auto;
+
+    &.is-open {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      transition-delay: 0s;
+    }
+  }
+
+  .navbar-nav {
+    width: 100%;
+    gap: 0.25rem;
+  }
+
+  .nav-item,
+  .nav-cta {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.5s var(--ease-out),
+      transform 0.6s var(--ease-out);
+  }
+
+  .is-open .nav-item,
+  .is-open .nav-cta {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(0.12s + var(--i, 0) * 0.055s);
+  }
+
+  .nav-link {
+    display: inline-block;
+    padding: 0.35rem 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 8vw, 2.6rem);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  .nav-cta {
+    min-height: 3.25rem;
+    padding: 0.85rem 1.85rem;
+    font-size: 0.95rem;
+    color: var(--ivory);
+    background: var(--forest);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu,
+  .nav-item,
+  .nav-cta {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}

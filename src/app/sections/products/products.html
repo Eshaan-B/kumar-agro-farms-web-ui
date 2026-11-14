@@ -1,0 +1,188 @@
+<section id="products" class="products" aria-labelledby="products-title">
+  <!-- Intro + 01 Kesar: the large feature block -->
+  <div class="products__top section">
+    <div class="container">
+      <app-section-heading
+        [eyebrow]="intro.eyebrow"
+        [title]="intro.title"
+        [text]="intro.text"
+        headingId="products-title"
+        [centered]="true"
+      />
+
+      <article id="kesar" class="feature kesar" aria-labelledby="kesar-title">
+        <div class="kesar__media">
+          <div class="kesar__image zoom" appReveal="image">
+            <app-picture
+              [image]="images[kesar.image]"
+              sizes="(min-width: 992px) 58vw, 100vw"
+              position="center 60%"
+            />
+          </div>
+          @if (kesar.secondaryImage) {
+            <div class="kesar__petals zoom" appReveal="image" [revealDelay]="260">
+              <app-picture
+                [image]="images[kesar.secondaryImage]"
+                sizes="(min-width: 992px) 18vw, 34vw"
+                position="center 35%"
+              />
+            </div>
+          }
+        </div>
+
+        <div class="kesar__panel" appReveal="left" [revealDelay]="150">
+          <p class="product-index">
+            <span>{{ kesar.number }}</span>
+            {{ kesar.kicker }}
+          </p>
+          <h3 id="kesar-title" class="product-title product-title--xl">{{ kesar.name }}</h3>
+          <p class="product-text">{{ kesar.description }}</p>
+          <a class="link-arrow" href="#contact">
+            {{ kesar.enquiry }}
+            <app-icon name="arrow-right" />
+          </a>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- 02 Mushrooms (image-led card) + 03 Wheat (wide overlay) -->
+  <div class="products__mid section">
+    <div class="container">
+      <div class="row gy-5 gx-lg-5 align-items-start">
+        <article id="mushrooms" class="col-lg-5 mushrooms" aria-labelledby="mushrooms-title">
+          <div class="mushrooms__image zoom" appReveal="image">
+            <app-picture
+              [image]="images[mushrooms.image]"
+              sizes="(min-width: 992px) 40vw, 100vw"
+              position="65% center"
+            />
+            <span class="badge-number" aria-hidden="true">{{ mushrooms.number }}</span>
+          </div>
+          <div class="mushrooms__body" appReveal [revealDelay]="120">
+            <p class="product-index product-index--plain">{{ mushrooms.kicker }}</p>
+            <h3 id="mushrooms-title" class="product-title">{{ mushrooms.name }}</h3>
+            <p class="product-text">{{ mushrooms.description }}</p>
+            <a class="link-arrow" href="#contact">
+              {{ mushrooms.enquiry }}
+              <app-icon name="arrow-right" />
+            </a>
+          </div>
+        </article>
+
+        <article id="wheat" class="col-lg-7 wheat" aria-labelledby="wheat-title">
+          <div class="wheat__frame zoom" appReveal="image" [revealDelay]="150">
+            <app-picture
+              [image]="images[wheat.image]"
+              sizes="(min-width: 992px) 58vw, 100vw"
+              position="center 45%"
+            />
+            <div class="wheat__overlay">
+              <p class="product-index product-index--light">
+                <span>{{ wheat.number }}</span>
+                {{ wheat.kicker }}
+              </p>
+              <h3 id="wheat-title" class="product-title product-title--light">{{ wheat.name }}</h3>
+              <p class="product-text product-text--light">{{ wheat.description }}</p>
+              <a class="link-arrow link-arrow--light" href="#contact">
+                {{ wheat.enquiry }}
+                <app-icon name="arrow-right" />
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <!-- 04 Corn: alternating layout, copy on the left -->
+  <div class="products__corn section">
+    <div class="container">
+      <article id="corn" class="row align-items-center gy-5 gx-lg-5 corn" aria-labelledby="corn-title">
+        <div class="col-lg-5 order-2 order-lg-1">
+          <div class="corn__copy" appReveal>
+            <span class="corn__numeral" aria-hidden="true">{{ corn.number }}</span>
+            <p class="product-index product-index--plain">{{ corn.kicker }}</p>
+            <h3 id="corn-title" class="product-title product-title--xl">{{ corn.name }}</h3>
+            <p class="product-text">{{ corn.description }}</p>
+            <a class="link-arrow" href="#contact">
+              {{ corn.enquiry }}
+              <app-icon name="arrow-right" />
+            </a>
+          </div>
+        </div>
+
+        <div class="col-lg-7 order-1 order-lg-2">
+          <div class="corn__media">
+            <div class="corn__image zoom" appReveal="image">
+              <app-picture
+                [image]="images[corn.image]"
+                sizes="(min-width: 992px) 58vw, 100vw"
+                position="center 55%"
+              />
+            </div>
+            @if (corn.secondaryImage) {
+              <div class="corn__field zoom" appReveal="image" [revealDelay]="250">
+                <app-picture
+                  [image]="images[corn.secondaryImage]"
+                  sizes="(min-width: 992px) 24vw, 46vw"
+                  position="60% center"
+                />
+              </div>
+            }
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- 05 Pearls: a deliberately different, dark and quiet identity -->
+  <div class="pearls on-dark">
+    <div class="container">
+      <article id="pearls" class="row align-items-center gy-5 gx-lg-5" aria-labelledby="pearls-title">
+        <div class="col-lg-5">
+          <div class="pearls__copy" appReveal>
+            <p class="eyebrow">
+              <span class="pearls__no" aria-hidden="true">{{ pearls.number }}</span>
+              {{ pearls.kicker }}
+            </p>
+            <h3 id="pearls-title" class="product-title product-title--xl product-title--pearl">
+              {{ pearls.name }}
+            </h3>
+            <p class="product-text product-text--light">{{ pearls.description }}</p>
+            <a class="link-arrow link-arrow--light" href="#contact">
+              {{ pearls.enquiry }}
+              <app-icon name="arrow-right" />
+            </a>
+          </div>
+        </div>
+
+        <div class="col-md-7 col-lg-4">
+          <div class="pearls__tall zoom" appReveal="image" [revealDelay]="100">
+            <app-picture
+              [image]="images[pearls.image]"
+              sizes="(min-width: 992px) 34vw, (min-width: 768px) 56vw, 100vw"
+              position="center 40%"
+            />
+          </div>
+        </div>
+
+        <div class="col-md-5 col-lg-3">
+          @if (pearls.secondaryImage) {
+            <div class="pearls__small zoom" appReveal="image" [revealDelay]="300">
+              <app-picture
+                [image]="images[pearls.secondaryImage]"
+                sizes="(min-width: 992px) 24vw, (min-width: 768px) 40vw, 100vw"
+                position="center 40%"
+              />
+            </div>
+          }
+          <p class="pearls__note" appReveal [revealDelay]="400">
+            Lustrous, refined and unmistakably different from the fields — a category with its own quiet
+            character.
+          </p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

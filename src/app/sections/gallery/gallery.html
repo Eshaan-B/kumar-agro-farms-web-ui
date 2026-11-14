@@ -1,0 +1,84 @@
+<section id="gallery" class="section gallery" aria-labelledby="gallery-title">
+  <div class="container">
+    <app-section-heading
+      [eyebrow]="content.eyebrow"
+      [title]="content.title"
+      [text]="content.text"
+      headingId="gallery-title"
+      [centered]="true"
+    />
+
+    <ul class="row g-3 g-lg-4 gallery__grid">
+      @for (item of content.items; track item.image; let i = $index) {
+        <li [class]="item.cols">
+          <button
+            type="button"
+            class="tile zoom"
+            [class.tile--tall]="item.size === 'tall'"
+            [class.tile--short]="item.size === 'short'"
+            [style.--ratio]="item.ratio"
+            appReveal="image"
+            [revealDelay]="(i % 3) * 90"
+            [attr.aria-label]="'View larger image: ' + item.caption"
+            (click)="open(i)"
+          >
+            <app-picture
+              [image]="images[item.image]"
+              [sizes]="sizesFor(item.cols)"
+              [position]="item.position ?? 'center'"
+            />
+            <span class="tile__caption">
+              {{ item.caption }}
+              <app-icon name="arrow-up-right" />
+            </span>
+          </button>
+        </li>
+      }
+    </ul>
+  </div>
+
+  <dialog
+    #dialog
+    class="lightbox on-dark"
+    aria-label="Image viewer"
+    (close)="onClosed()"
+    (keydown)="onKeydown($event)"
+  >
+    @if (active(); as view) {
+      <div
+        class="lightbox__stage"
+        (click)="onStageClick($event)"
+        (touchstart)="onTouchStart($event)"
+        (touchend)="onTouchEnd($event)"
+      >
+        <figure class="lightbox__figure">
+          <picture>
+            <source type="image/avif" [attr.srcset]="view.avif" sizes="100vw" />
+            <source type="image/webp" [attr.srcset]="view.webp" sizes="100vw" />
+            <img
+              [src]="view.src"
+              [attr.width]="view.asset.width"
+              [attr.height]="view.asset.height"
+              [alt]="view.asset.alt"
+              decoding="async"
+            />
+          </picture>
+          <figcaption>
+            <span>{{ view.caption }}</span>
+            <span class="lightbox__count">{{ view.position }} / {{ content.items.length }}</span>
+          </figcaption>
+        </figure>
+
+        <button type="button" class="lightbox__btn lightbox__close" aria-label="Close image viewer" (click)="close()">
+          <app-icon name="close" />
+        </button>
+        <button type="button" class="lightbox__btn lightbox__prev" aria-label="Previous image" (click)="step(-1)">
+          <app-icon name="chevron-left" />
+        </button>
+        <button type="button" class="lightbox__btn lightbox__next" aria-label="Next image" (click)="step(1)">
+          <app-icon name="chevron-right" />
+        </button>
+      </div>
+    }
+  </dialog>
+</section>

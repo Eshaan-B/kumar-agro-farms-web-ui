@@ -1,0 +1,49 @@
+<footer class="footer on-dark">
+  <div class="container">
+    <div class="row gy-5">
+      <div class="col-lg-4">
+        <a class="footer__brand" href="#home" aria-label="Kumar Agro Farms – back to top">
+          <app-logo />
+        </a>
+        <p class="footer__statement">{{ statement }}</p>
+      </div>
+
+      <nav class="col-6 col-md-3 col-lg-2 offset-lg-1" aria-label="Footer navigation">
+        <p class="footer__title">Explore</p>
+        <ul class="footer__list">
+          @for (item of nav; track item.id) {
+            <li>
+              <a [href]="'#' + item.id">{{ item.label }}</a>
+            </li>
+          }
+        </ul>
+      </nav>
+
+      <nav class="col-6 col-md-3 col-lg-2" aria-label="Product navigation">
+        <p class="footer__title">Our Products</p>
+        <ul class="footer__list">
+          @for (product of products; track product.id) {
+            <li>
+              <a [href]="'#' + product.id">{{ product.name }}</a>
+            </li>
+          }
+        </ul>
+      </nav>
+
+      <div class="col-md-6 col-lg-3">
+        <p class="footer__title">Contact</p>
+        <ul class="footer__list">
+          <li><a [href]="tel">{{ site.contact.phoneDisplay }}</a></li>
+          <li><a [href]="mailto">{{ site.contact.email }}</a></li>
+          <li><a [href]="whatsapp" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li class="footer__address">{{ site.contact.location }}</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p>&copy; {{ year }} {{ site.legalName }}. All rights reserved.</p>
+      <a href="#home">Back to top</a>
+    </div>
+  </div>
+</footer>

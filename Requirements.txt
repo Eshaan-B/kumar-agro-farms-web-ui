@@ -1,0 +1,546 @@
+# Project: Kumar Agro Farms — Premium Agricultural Brand Website
+
+Act as a senior UI/UX designer, creative director, professional frontend developer, Angular architect, and technical SEO specialist.
+
+I have an empty Angular project. Build a complete, professional, visually impressive website for **Kumar Agro Farms**.
+
+The website will showcase five primary product categories:
+
+1. Kesar (Saffron)
+2. Mushrooms
+3. Wheat
+4. Corn
+5. Pearls
+
+The goal is to establish Kumar Agro Farms as a professional, trustworthy, modern agricultural brand.
+
+This should look like a professionally designed commercial website, not a generic agricultural template or a beginner's frontend project.
+
+---
+
+## 1. Creative Direction
+
+Design a sophisticated, premium agricultural website with a welcoming and peaceful atmosphere.
+
+Visual inspiration:
+- Modern organic agricultural brands.
+- Premium farm-to-table websites.
+- Contemporary nature-inspired editorial websites.
+- High-end sustainable agriculture brands.
+
+### Desired visual personality
+
+- Welcoming and approachable.
+- Clean and minimal.
+- Premium and professional.
+- Calm and nature-inspired.
+- Modern but connected to traditional agriculture.
+- Visually rich without being cluttered.
+
+### Color palette
+
+Use a light, warm color palette.
+
+| Color | Hex |
+|---|---|
+| Warm ivory | #FAF9F4 |
+| Soft cream | #F2F0E7 |
+| Sage green | #A8B99A |
+| Muted olive | #718568 |
+| Forest green | #344C38 |
+| Earthy brown | #9A8065 |
+| Charcoal | #343A33 |
+
+Use green as an accent color. Avoid making every section green.
+
+Use generous whitespace, subtle shadows, sophisticated typography, and excellent visual hierarchy.
+
+Avoid generic gradients, neon colors, excessive rounded cards, and heavy borders.
+
+---
+
+## 2. Photography — Extremely Important
+
+Do not compromise on photography.
+
+I want GOOD, professional-quality photographs sourced from the internet.
+
+You should actively research and source suitable photographs from reputable image sources such as:
+
+- Unsplash
+- Pexels
+- Pixabay
+- Wikimedia Commons, where appropriate.
+
+Do not simply use the first image returned by a search.
+
+For every photograph:
+- Ensure it is relevant to the actual subject.
+- Prefer high-resolution professional photography.
+- Prefer natural lighting and authentic agricultural environments.
+- Maintain consistent photographic aesthetics throughout the website.
+- Verify that the image URL is accessible.
+- Check licensing and usage permissions.
+- Prefer downloadable images that can be stored locally in the Angular assets directory.
+
+Do not use broken image URLs, random placeholder images, or unrelated photographs.
+
+Avoid images that look artificial, overly saturated, cartoonish, or excessively stock-photo-like.
+
+### Product-specific photography
+
+Find visually attractive and appropriate images for all five product categories.
+
+**Kesar / Saffron**
+- Close-up saffron strands.
+- Beautiful saffron flowers (Crocus sativus).
+- Saffron cultivation and harvesting.
+- Rich natural purple and red tones.
+
+**Mushrooms**
+- Fresh mushrooms.
+- Mushroom cultivation.
+- Indoor mushroom farming setups.
+- Attractive close-up mushroom photography.
+
+**Wheat**
+- Golden wheat fields.
+- Wheat ears and grains.
+- Wheat cultivation.
+- Sunlight falling across agricultural fields.
+
+**Corn**
+- Fresh corn cobs.
+- Corn cultivation.
+- Green cornfields.
+- Close-up kernels and harvested produce.
+
+**Pearls**
+- Elegant natural pearl photography.
+- Pearl oyster cultivation, where relevant.
+- Beautiful close-up pearl textures.
+- Premium, clean product photography.
+
+Important: Pearls should have their own distinct visual identity. Do not use agricultural crop imagery for this category.
+
+If internet image retrieval is unavailable, provide suitable source links and clearly identify the images that need to be downloaded. Never fabricate image URLs.
+
+---
+
+## 3. Website Architecture and Sections
+
+Build a single-page website with smooth scrolling navigation.
+
+### A. Navigation
+
+Create a premium navigation bar.
+
+- Kumar Agro Farms logo and brand name.
+- Home
+- About Us
+- Our Products
+- Our Approach
+- Gallery
+- Contact
+- Get in Touch CTA.
+
+Requirements:
+- Sticky navigation.
+- Transparent or light appearance initially.
+- Subtle background transition when scrolling.
+- Elegant hover states.
+- Responsive Bootstrap mobile navbar.
+- Smooth mobile navigation interactions.
+
+### B. Hero Section
+
+Create a visually stunning hero section.
+
+Use a beautiful, high-resolution photograph of agricultural fields or a scenic farm landscape.
+
+Headline:
+
+"Rooted in Nature. Growing with Purpose."
+
+Supporting text:
+
+"Discover Kumar Agro Farms — where agriculture, quality, and a deep connection with nature come together."
+
+CTA buttons:
+- Explore Our Products
+- Discover Our Farm
+
+Design requirements:
+- Large editorial typography.
+- Beautiful image composition.
+- Excellent text contrast.
+- Subtle entrance animations.
+- Elegant spacing.
+- A premium first impression.
+
+Do not make the hero overly busy.
+
+### C. About Kumar Agro Farms
+
+Heading:
+
+"Growing a Better Tomorrow, One Harvest at a Time."
+
+Create an engaging introduction to Kumar Agro Farms.
+
+Use:
+- Editorial two-column layout.
+- Professional farm photography.
+- Concise, authentic brand storytelling.
+- A clear visual hierarchy.
+
+Do not invent the company's history, founding year, production capacity, awards, certifications, or achievements.
+
+Use editable content placeholders wherever actual business information is missing.
+
+### D. Our Products — The Main Attraction
+
+This is one of the most important sections.
+
+Heading:
+
+"What We Grow. What We Bring to You."
+
+Supporting text:
+
+"From the richness of saffron to the goodness of grains, explore the diverse offerings of Kumar Agro Farms."
+
+Create five visually distinct product showcases:
+
+1. Kesar (Saffron)
+2. Mushrooms
+3. Wheat
+4. Corn
+5. Pearls
+
+Each product should have:
+- A beautiful, high-quality product photograph.
+- Product name.
+- Short, engaging description.
+- Subtle hover interaction.
+- A clean visual presentation.
+
+Do not use five identical boring cards.
+
+Instead, create a sophisticated editorial product layout with a mixture of:
+- Large feature blocks.
+- Image-led cards.
+- Alternating layouts.
+- Subtle image overlays.
+- Interesting image proportions.
+
+Give every product its own visual character while maintaining the same overall design language.
+
+Descriptions must be factual and conservative. Do not claim organic certification, premium grading, geographical origin, health benefits, or specific cultivation methods unless provided.
+
+The product section should be visually memorable and make visitors want to explore each category.
+
+### E. Our Approach
+
+Heading:
+
+"Guided by Nature. Driven by Quality."
+
+Create four visual pillars:
+
+- Respect for Nature.
+- Quality and Care.
+- Thoughtful Cultivation.
+- Commitment to Growth.
+
+Use elegant icons, subtle illustrations, and minimal text.
+
+Treat these as brand values rather than claims of independently verified practices.
+
+### F. Farm Gallery
+
+Heading:
+
+"A Glimpse Into Our World."
+
+Create a professional, asymmetric image gallery.
+
+Include relevant photography of:
+- Agricultural landscapes.
+- Wheat fields.
+- Corn cultivation.
+- Mushrooms.
+- Saffron.
+- Pearl products.
+
+Requirements:
+- Responsive Bootstrap grid.
+- Varied image proportions.
+- Subtle hover zoom.
+- Optional lightbox.
+- Elegant spacing.
+- Consistent image treatment.
+
+Make replacing images with actual farm photographs straightforward.
+
+### G. Contact Section
+
+Heading:
+
+"We'd Love to Hear From You."
+
+Supporting text:
+
+"Have a question about our products or want to connect with Kumar Agro Farms? Get in touch with us."
+
+Include configurable placeholders for:
+- Phone.
+- Email.
+- Location.
+- WhatsApp contact.
+
+Use direct links for telephone, email, and WhatsApp.
+
+This is a static website. Do not implement a fake contact form or backend submission.
+
+### H. Footer
+
+Include:
+- Kumar Agro Farms branding.
+- Short brand statement.
+- Navigation links.
+- Product links.
+- Contact information.
+- Copyright.
+
+Keep the footer elegant and minimal.
+
+---
+
+## 4. Bootstrap Requirements
+
+Use **Bootstrap 5.3** as the primary layout and responsive framework.
+
+Mandatory:
+- Bootstrap grid system.
+- Bootstrap containers.
+- Responsive columns.
+- Bootstrap navbar.
+- Responsive utilities.
+- Appropriate spacing utilities.
+- Bootstrap breakpoints.
+
+However, do not make the website look like a default Bootstrap template.
+
+Use custom SCSS extensively for:
+- Typography.
+- Color system.
+- Buttons.
+- Section backgrounds.
+- Image treatments.
+- Hover effects.
+- Animations.
+- Custom responsive behavior.
+
+Use Bootstrap Icons or another lightweight icon library.
+
+Avoid unnecessary UI libraries and excessive dependencies.
+
+---
+
+## 5. Animations and Interactions
+
+The website should feel polished and smooth.
+
+Implement:
+- Smooth scrolling.
+- Scroll-triggered reveal animations.
+- Staggered content entrances.
+- Subtle image reveal effects.
+- Gentle parallax where appropriate.
+- Elegant hover transitions.
+- Navbar scroll transitions.
+- Refined button interactions.
+
+Use IntersectionObserver or an appropriate lightweight solution for scroll-triggered animations.
+
+Animations must:
+- Be subtle.
+- Be performant.
+- Avoid blocking the main thread.
+- Respect prefers-reduced-motion.
+- Work smoothly on mobile.
+
+Do not over-animate the website.
+
+---
+
+## 6. Typography
+
+Use a premium typography combination.
+
+Suggested:
+- Headings: Playfair Display or DM Serif Display.
+- Body: DM Sans or Inter.
+
+Use large expressive headings, comfortable line heights, and consistent typography scales.
+
+---
+
+## 7. Angular Technical Architecture
+
+The project is an existing empty Angular project.
+
+First inspect:
+- Angular version.
+- Project structure.
+- Existing dependencies.
+- Build configuration.
+
+Do not recreate or overwrite the project unnecessarily.
+
+Requirements:
+- Modern Angular.
+- Standalone components.
+- Angular SSR with hydration.
+- Static prerendering (SSG).
+- Clean component architecture.
+- Reusable sections and components.
+- SCSS styling.
+- Centralized content configuration.
+- Centralized image references.
+- Semantic HTML.
+- Maintainable code.
+
+Since the website is entirely static, it must be deployable to static hosting without a Node.js server running in production.
+
+No application-level HTTP/API calls.
+
+No backend, database, authentication, or external dynamic data dependencies.
+
+Images should preferably be downloaded during development and stored locally in the project's assets directory.
+
+---
+
+## 8. SEO — A Critical Requirement
+
+Implement proper technical SEO from the beginning.
+
+### Metadata
+- Unique page title.
+- Meta description.
+- Canonical URL.
+- Open Graph tags.
+- Social sharing metadata.
+- Language declaration.
+
+### Semantic SEO
+- One meaningful H1.
+- Proper heading hierarchy.
+- Descriptive alt text.
+- Semantic HTML5.
+- Descriptive internal links.
+- Crawlable product content.
+
+### Structured Data
+
+Implement appropriate JSON-LD using Schema.org.
+
+Use relevant business and product-related schema where appropriate.
+
+Do not invent business information, addresses, phone numbers, ratings, prices, or certifications.
+
+Keep unknown information configurable.
+
+### Technical SEO
+- sitemap.xml.
+- robots.txt.
+- Prerendered HTML.
+- Correct canonical URLs.
+- No duplicate metadata.
+- No important content hidden behind JavaScript-only rendering.
+
+### Performance
+Optimize:
+- Largest Contentful Paint.
+- Cumulative Layout Shift.
+- Interaction to Next Paint.
+
+Use:
+- WebP/AVIF images.
+- Correct image dimensions.
+- Responsive image loading.
+- Lazy loading for below-the-fold images.
+- Prioritized loading for the hero image.
+- Font optimization.
+- Minimal JavaScript.
+
+---
+
+## 9. Mobile Responsiveness and Accessibility
+
+The website must look equally professional on:
+- Large desktop.
+- Laptop.
+- Tablet.
+- Android mobile.
+- iPhone.
+
+Implement:
+- Proper mobile typography.
+- Responsive image cropping.
+- Comfortable touch targets.
+- Accessible navigation.
+- Keyboard navigation.
+- Visible focus states.
+- Appropriate contrast.
+- Reduced-motion support.
+
+Do not treat mobile as an afterthought.
+
+---
+
+## 10. Development Workflow
+
+Follow this sequence:
+
+1. Inspect the existing Angular project.
+2. Explain the architecture briefly.
+3. Establish the design system.
+4. Source and organize professional images.
+5. Build the navigation and hero.
+6. Build the About section.
+7. Build the five product showcases.
+8. Build the approach and gallery sections.
+9. Build contact and footer.
+10. Implement animations.
+11. Implement SEO.
+12. Configure SSR, hydration, and prerendering.
+13. Optimize performance.
+14. Test mobile responsiveness.
+15. Run the production build and fix issues.
+
+Do not stop at a mockup.
+
+Implement the actual working website.
+
+Do not leave unfinished sections or core functionality as TODOs.
+
+Make reasonable creative decisions independently.
+
+## Final Quality Expectations
+
+I want a website that looks like a professionally designed agricultural brand with the visual polish of a premium commercial website.
+
+The most important priorities are:
+
+1. Exceptional visual design.
+2. Professional product photography.
+3. Smooth user experience.
+4. Beautiful typography and whitespace.
+5. Excellent mobile experience.
+6. Technical SEO.
+7. Fast performance.
+8. Clean Angular architecture.
+
+Take creative ownership. Do not settle for a generic Bootstrap website. Bootstrap should provide the layout foundation, while the visual identity should be custom-designed.

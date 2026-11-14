@@ -1,0 +1,37 @@
+<section id="home" class="hero on-dark" aria-labelledby="hero-title">
+  <div class="hero__media">
+    <app-picture
+      [appParallax]="0.1"
+      [image]="image"
+      sizes="100vw"
+      [priority]="true"
+      position="center 28%"
+      alt="Rows of young green crops stretching toward a golden sunrise sky over open farmland"
+    />
+  </div>
+  <div class="hero__shade" aria-hidden="true"></div>
+
+  <div class="container hero__inner">
+    <p class="eyebrow hero__eyebrow hero-in" style="--i: 0">{{ content.eyebrow }}</p>
+
+    <h1 id="hero-title" class="hero__title">
+      <span class="hero-in" style="--i: 1">{{ content.titleLead }}</span>{{ ' ' }}
+      <em class="hero-in" style="--i: 2">{{ content.titleAccent }}</em>
+    </h1>
+
+    <p class="hero__text hero-in" style="--i: 3">{{ content.text }}</p>
+
+    <div class="hero__actions hero-in" style="--i: 4">
+      <a class="btn-farm btn-farm--light" href="#products">
+        {{ content.primaryCta }}
+        <app-icon name="arrow-right" />
+      </a>
+      <a class="btn-farm btn-farm--outline-light" href="#about">{{ content.secondaryCta }}</a>
+    </div>
+  </div>
+
+  <a class="hero__scroll hero-in" style="--i: 6" href="#about" aria-label="Scroll to the About section">
+    <span>Scroll</span>
+    <i aria-hidden="true"></i>
+  </a>
+</section>

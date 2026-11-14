@@ -1,0 +1,328 @@
+:host {
+  display: block;
+}
+
+.products__mid {
+  background: var(--cream);
+}
+
+.products__mid .mushrooms__image,
+.products__mid .wheat__frame {
+  background: var(--sage);
+}
+.product-index {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 0 0 1rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--earth-text);
+
+  span {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    color: var(--olive);
+
+    &::after {
+      content: '';
+      display: inline-block;
+      width: 2rem;
+      height: 1px;
+      margin-left: 0.9rem;
+      vertical-align: middle;
+      background: currentColor;
+      opacity: 0.6;
+    }
+  }
+}
+
+.product-index--light {
+  color: rgb(250 249 244 / 90%);
+
+  span {
+    color: var(--ivory);
+  }
+}
+
+.product-title {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.9rem, 1.4rem + 1.8vw, 2.6rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+
+.product-title--xl {
+  font-size: clamp(2.4rem, 1.5rem + 3.2vw, 4.1rem);
+  letter-spacing: -0.02em;
+}
+
+.product-title--light {
+  color: var(--ivory);
+}
+
+.product-text {
+  margin: 0 0 1.75rem;
+  max-width: 34rem;
+  color: rgb(52 58 51 / 82%);
+}
+
+.product-text--light {
+  color: rgb(250 249 244 / 86%);
+}
+
+/* ---------- 01 Kesar ---------- */
+.feature {
+  margin-top: clamp(3rem, 6vw, 5.5rem);
+}
+
+.kesar__media {
+  position: relative;
+  padding-bottom: 2rem;
+}
+
+.kesar__image {
+  aspect-ratio: 4 / 3;
+  box-shadow: var(--shadow-lift);
+}
+
+.kesar__petals {
+  position: absolute;
+  right: 1rem;
+  bottom: 0;
+  width: 34%;
+  aspect-ratio: 3 / 4;
+  box-shadow: 0 0 0 0.5rem var(--ivory), var(--shadow-lift);
+}
+
+.kesar__panel {
+  position: relative;
+  z-index: 2;
+  margin: -3rem 1rem 0;
+  padding: clamp(1.75rem, 5vw, 3rem);
+  background: var(--cream);
+  box-shadow: var(--shadow-soft);
+}
+
+@media (min-width: 992px) {
+  .feature {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: center;
+  }
+
+  .kesar__media {
+    grid-area: 1 / 1 / 2 / 9;
+    padding-bottom: 0;
+  }
+
+  .kesar__image {
+    aspect-ratio: 5 / 4;
+  }
+
+  .kesar__petals {
+    right: auto;
+    bottom: -3rem;
+    left: -2.5rem;
+    width: 24%;
+  }
+
+  .kesar__panel {
+    grid-area: 1 / 7 / 2 / 13;
+    margin: 0;
+    padding: clamp(2.5rem, 4vw, 4rem);
+  }
+}
+
+/* ---------- 02 Mushrooms ---------- */
+.mushrooms__image {
+  aspect-ratio: 4 / 5;
+  box-shadow: var(--shadow-soft);
+}
+
+.badge-number {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.5rem;
+  z-index: 2;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+  color: var(--ivory);
+  text-shadow: 0 1px 12px rgb(0 0 0 / 45%);
+}
+
+.mushrooms__body {
+  padding-top: 1.75rem;
+}
+
+.product-index--plain {
+  color: var(--earth-text);
+}
+
+/* ---------- 03 Wheat ---------- */
+.wheat__frame {
+  aspect-ratio: 4 / 5;
+  box-shadow: var(--shadow-lift);
+}
+
+.wheat__overlay {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 2;
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  padding-top: 7rem;
+  background: linear-gradient(0deg, rgb(24 31 23 / 86%) 0%, rgb(24 31 23 / 58%) 55%, transparent 100%);
+  transition: padding-bottom 0.6s var(--ease-out);
+
+  .product-text {
+    margin-bottom: 1.25rem;
+  }
+}
+
+.wheat__frame:hover .wheat__overlay {
+  padding-bottom: calc(clamp(1.5rem, 4vw, 2.75rem) + 0.5rem);
+}
+
+@media (min-width: 576px) {
+  .wheat__frame {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (min-width: 992px) {
+  .wheat {
+    margin-top: 6rem;
+  }
+}
+
+/* ---------- 04 Corn ---------- */
+.corn__copy {
+  position: relative;
+  isolation: isolate;
+}
+
+.corn__numeral {
+  display: none;
+  position: absolute;
+  top: -6.5rem;
+  left: -0.75rem;
+  z-index: -1;
+  font-family: var(--font-display);
+  font-size: clamp(8rem, 16vw, 13rem);
+  line-height: 1;
+  color: var(--cream);
+  user-select: none;
+}
+
+.corn__media {
+  position: relative;
+  padding-bottom: 2.5rem;
+}
+
+.corn__image {
+  aspect-ratio: 4 / 3;
+  box-shadow: var(--shadow-lift);
+}
+
+.corn__field {
+  position: absolute;
+  bottom: 0;
+  left: 1rem;
+  width: 38%;
+  aspect-ratio: 1;
+  box-shadow: 0 0 0 0.5rem var(--ivory), var(--shadow-lift);
+}
+
+@media (min-width: 992px) {
+  .corn__numeral {
+    display: block;
+  }
+
+  .corn__field {
+    left: -3rem;
+    width: 34%;
+  }
+}
+
+/* ---------- 05 Pearls ---------- */
+.pearls {
+  --reveal-curtain: #434b42;
+  position: relative;
+  padding-block: var(--section-space);
+  color: var(--ivory);
+  background: var(--charcoal);
+  overflow: hidden;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    border: 1px solid rgb(228 221 204 / 10%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  &::before {
+    top: -14rem;
+    right: -10rem;
+    width: 34rem;
+    height: 34rem;
+  }
+
+  &::after {
+    bottom: -18rem;
+    left: -9rem;
+    width: 28rem;
+    height: 28rem;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+  }
+
+  .eyebrow {
+    color: var(--pearl);
+  }
+}
+
+.pearls__no {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.05em;
+  text-transform: none;
+}
+
+.product-title--pearl {
+  color: var(--pearl);
+}
+
+.pearls__tall {
+  aspect-ratio: 3 / 4;
+  box-shadow: 0 30px 60px -24px rgb(0 0 0 / 55%);
+}
+
+.pearls__small {
+  aspect-ratio: 4 / 3;
+  box-shadow: 0 30px 60px -24px rgb(0 0 0 / 55%);
+}
+
+.pearls__note {
+  margin: 1.5rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--pearl);
+}
+
+@media (min-width: 992px) {
+  .pearls__small {
+    margin-top: 5rem;
+  }
+}
